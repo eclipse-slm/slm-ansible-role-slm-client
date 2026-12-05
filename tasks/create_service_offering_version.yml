@@ -34,7 +34,7 @@
       version: "{{ slm_client_service_offering_version | default('1.0.0') }}"
       deploymentDefinition:
         deploymentType: "{{ slm_client_service_offering_deployment_type | default('DOCKER_COMPOSE') }}"
-        composeFile: "{{ slm_client_service_offering_compose_file | default(lookup('url', url, split_lines=false)) }}"
+        composeFile: "{{ slm_client_service_offering_compose_file | default('') }}"
     status_code: [200, 201]
   register: slm_client_create_service_offering_version_response
   failed_when:
