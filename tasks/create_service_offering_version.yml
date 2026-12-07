@@ -37,6 +37,7 @@
         composeFile: "{{ slm_client_service_offering_compose_file | default('') }}"
     status_code: [200, 201]
   register: slm_client_create_service_offering_version_response
+  # An existing version of the offering is fine; any other error fails
   failed_when:
     - slm_client_create_service_offering_version_response.status not in [200, 201]
-    - "'has already a version' in slm_client_create_service_offering_version_response.msg"
+    - "'has already a version' not in ((slm_client_create_service_offering_version_response.content | default('')) ~ (slm_client_create_service_offering_version_response.msg | default('')))"
