@@ -23,8 +23,11 @@
       - 200
       - 308
   register: slm_client_user_token_response
+  # the response holds the access token
+  no_log: true
 
 ### Outputs:
 - name: SLM_CLIENT | Set user access token
   ansible.builtin.set_fact:
     slm_client_user_access_token: "{{ slm_client_user_token_response.json.access_token }}"
+  no_log: true
