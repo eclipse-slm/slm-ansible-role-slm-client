@@ -1,0 +1,7 @@
+# Profile min: syntax check and loadable YAML. The Molecule scenario create-resource needs a KubeVirt platform and a
+# complete SLM that do not exist in CI, so it is not linted (its roles are not installed).
+profile: min
+offline: true
+exclude_paths:
+  - molecule/
+  - .github/

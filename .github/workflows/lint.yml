@@ -1,0 +1,35 @@
+# ansible-lint (profile and exclusions in .ansible-lint). The role talks to a running SLM (Keycloak, Resource
+# Management, Service Management); an integration test against a real installation is not part of this workflow.
+name: Lint
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    # weekly (Sunday 22:00 Berlin time): detects breakage caused by a new ansible-core or ansible-lint
+    - cron: '0 22 * * 0'
+      timezone: Europe/Berlin
+
+permissions:
+  contents: read
+
+jobs:
+  ansible-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+
+      # ansible-core of the default execution environment of the ansible_service (ee-base 2.22-*)
+      - name: Install Ansible and ansible-lint
+        run: pip install 'ansible-core~=2.22.0' ansible-lint
+
+      - name: ansible-lint
+        run: ansible-lint
+        env:
+          PY_COLORS: '1'
